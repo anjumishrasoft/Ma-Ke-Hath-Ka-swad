@@ -1,20 +1,28 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Ma Ke Hath Ka Swad 🥘
 
-# Run and deploy your AI Studio app
+An AI-powered food ordering platform that brings the warmth of home-cooked meals to your doorstep, guided by "Ma" — our nurturing AI assistant.
 
-This contains everything you need to run your app locally.
+## Features
 
-View your app in AI Studio: https://ai.studio/apps/drive/1467AhJt2kuCyQAzVkLOD7SmMemHHSvQI
+- **👩‍🍳 Meet "Ma"**: A Gemini-powered Hinglish-speaking AI mother who suggests meals based on your mood, health, and cravings.
+- **🎙️ Voice Assistant**: Interactive, low-latency voice conversation using the Gemini Live API. Just say "Namaste Ma" and start ordering.
+- **🖼️ AI Food Photography**: When "Ma" suggests a surprise special, she uses Gemini 2.5 Flash Image to generate a mouth-watering visual of the dish.
+- **🛒 Dynamic Menu**: A responsive, categorized menu with real-time cart management.
+- **📱 Modern UI**: Built with React 19, Tailwind CSS, and a warm "Home-Style" aesthetic.
 
-## Run Locally
+## Tech Stack
 
-**Prerequisites:**  Node.js
+- **Frontend**: React 19, TypeScript, Tailwind CSS
+- **AI Models**: 
+  - `gemini-3-flash-preview` (Chat & Logic)
+  - `gemini-2.5-flash-native-audio` (Real-time Voice)
+  - `gemini-2.5-flash-image` (Dish Visuals)
+- **Deployment**: Optimized for AI Studio and high-performance edge hosting.
 
+## Getting Started
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+1. Clone the repository.
+2. Ensure you have your `API_KEY` configured in your environment.
+3. Open `index.html` to launch the application.
+
+*Made with ❤️ by AI Studio*

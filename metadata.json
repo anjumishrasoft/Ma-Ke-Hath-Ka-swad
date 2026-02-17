@@ -1,5 +1,7 @@
 {
-  "name": "Ghar Ka Khana – by AI Studio",
-  "description": "An AI-powered food delivery application offering authentic South Indian, Indian, and Punjabi cuisine with personalized recommendations and smart cart features.",
-  "requestFramePermissions": []
+  "name": "Ma Ke Hath Ka Swad",
+  "description": "Experience the warmth of home-cooked meals with our AI-powered food ordering service. Ask 'Ma' (our AI assistant) for recommendations, explore our menu, and order with ease.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
 }

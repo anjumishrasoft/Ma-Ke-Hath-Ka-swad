@@ -1,37 +1,18 @@
 
-import React, { useState, useMemo, useEffect } from 'react';
-import { MenuItem, Category, CartItem, Language, UserProfile } from './types';
-import { MENU_ITEMS, TRANSLATIONS } from './constants';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import MenuGrid from './components/MenuGrid';
-import CartSidebar from './components/CartSidebar';
-import Dashboard from './components/Dashboard';
-import AIChatbot from './components/AIChatbot';
+import React, { useState } from 'react';
+import Header from './components/Header';
+import Menu from './components/Menu';
+import ChatInterface from './components/ChatInterface';
+import VoiceAssistant from './components/VoiceAssistant';
+import Cart from './components/Cart';
+import { MenuItem, CartItem } from './types';
 
 const App: React.FC = () => {
-  const [lang, setLang] = useState<Language>('en');
-  const [cart, setCart] = useState<CartItem[]>([]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [activeCategory, setActiveCategory] = useState<Category | 'All'>('All');
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
-  const [userProfile, setUserProfile] = useState<UserProfile>({
-    favorites: ['si-2', 'i-2'],
-    recentOrders: ['p-1']
-  });
 
-  const t = TRANSLATIONS[lang];
-
-  const filteredItems = useMemo(() => {
-    return MENU_ITEMS.filter(item => {
-      const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
-      const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
-      return matchesSearch && matchesCategory;
-    });
-  }, [searchQuery, activeCategory]);
-
-  const addToCart = (item: MenuItem) => {
-    setCart(prev => {
+  const handleAddToCart = (item: MenuItem) => {
+    setCartItems(prev => {
       const existing = prev.find(i => i.id === item.id);
       if (existing) {
         return prev.map(i => i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i);
@@ -41,76 +22,90 @@ const App: React.FC = () => {
     setIsCartOpen(true);
   };
 
-  const removeFromCart = (id: string) => {
-    setCart(prev => prev.filter(i => i.id !== id));
-  };
-
   const updateQuantity = (id: string, delta: number) => {
-    setCart(prev => prev.map(i => {
-      if (i.id === id) {
-        const newQty = Math.max(1, i.quantity + delta);
-        return { ...i, quantity: newQty };
+    setCartItems(prev => prev.map(item => {
+      if (item.id === id) {
+        const newQty = Math.max(1, item.quantity + delta);
+        return { ...item, quantity: newQty };
       }
-      return i;
+      return item;
     }));
   };
 
-  const toggleLang = () => setLang(prev => prev === 'en' ? 'hi' : 'en');
+  const removeFromCart = (id: string) => {
+    setCartItems(prev => prev.filter(item => item.id !== id));
+  };
+
+  const totalItemsCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
 
   return (
-    <div className="min-h-screen bg-cream">
-      <Navbar 
-        lang={lang} 
-        onToggleLang={toggleLang} 
-        cartCount={cart.reduce((acc, i) => acc + i.quantity, 0)}
-        onOpenCart={() => setIsCartOpen(true)}
-      />
-      
-      <main className="pt-20 pb-24 px-4 max-w-7xl mx-auto">
-        <Hero 
-          t={t} 
-          searchQuery={searchQuery} 
-          setSearchQuery={setSearchQuery} 
-          activeCategory={activeCategory}
-          setActiveCategory={setActiveCategory}
-        />
+    <div className="min-h-screen pb-20">
+      <Header />
 
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 mt-12">
-          <div className="lg:col-span-3">
-            <h2 className="text-3xl font-bold text-gray-800 mb-6 border-l-4 border-warm-orange pl-4">
-              {activeCategory === 'All' ? t.categories : activeCategory}
-            </h2>
-            <MenuGrid items={filteredItems} onAdd={addToCart} t={t} />
+      <main className="max-w-7xl mx-auto px-4 mt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Main Menu Area */}
+          <div className="lg:col-span-8">
+            <div className="mb-8">
+              <h2 className="text-3xl font-serif text-orange-900 mb-2">Today's Special Menu</h2>
+              <p className="text-gray-600">Cooked with love, just like Mom does.</p>
+            </div>
+            
+            <Menu onAddToCart={handleAddToCart} />
           </div>
-          
-          <div className="lg:col-span-1 space-y-8">
-            <Dashboard t={t} userProfile={userProfile} />
+
+          {/* AI Assistance Area */}
+          <div className="lg:col-span-4 space-y-8">
+            <div className="sticky top-8 space-y-8">
+              <VoiceAssistant />
+              <ChatInterface />
+              
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-orange-100">
+                <h4 className="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                  <span className="text-xl">🛡️</span>
+                  Our Guarantee
+                </h4>
+                <ul className="text-sm text-gray-600 space-y-3">
+                  <li className="flex gap-2">✅ 100% Homemade Taste</li>
+                  <li className="flex gap-2">✅ Fresh Seasonal Ingredients</li>
+                  <li className="flex gap-2">✅ Hygiene Certified Kitchens</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
       </main>
 
-      <CartSidebar 
-        isOpen={isCartOpen} 
-        onClose={() => setIsCartOpen(false)} 
-        cart={cart} 
-        t={t}
-        removeFromCart={removeFromCart}
-        updateQuantity={updateQuantity}
-        onAdd={addToCart}
-      />
+      {/* Floating Cart Trigger */}
+      <button 
+        onClick={() => setIsCartOpen(true)}
+        className="fixed bottom-6 right-6 bg-orange-600 text-white px-6 py-4 rounded-full shadow-2xl hover:bg-orange-700 active:scale-95 transition-all flex items-center gap-3 z-40"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span className="font-bold">Cart ({totalItemsCount})</span>
+      </button>
 
-      <AIChatbot t={t} onAdd={addToCart} />
+      {isCartOpen && (
+        <Cart 
+          items={cartItems}
+          onUpdateQuantity={updateQuantity}
+          onRemove={removeFromCart}
+          onClose={() => setIsCartOpen(false)}
+        />
+      )}
 
-      <footer className="bg-earthy-green text-white py-12 px-4 text-center mt-20">
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold mb-4">Ghar Ka Khana – by AI Studio</h2>
-          <p className="opacity-80 mb-6">Authentic Indian flavors delivered with a touch of AI magic.</p>
-          <div className="flex justify-center gap-6 text-2xl">
-            <i className="fab fa-instagram cursor-pointer hover:text-warm-orange transition-colors"></i>
-            <i className="fab fa-facebook cursor-pointer hover:text-warm-orange transition-colors"></i>
-            <i className="fab fa-twitter cursor-pointer hover:text-warm-orange transition-colors"></i>
+      <footer className="bg-orange-100 mt-20 py-12 px-4 border-t border-orange-200">
+        <div className="max-w-7xl mx-auto text-center">
+          <h3 className="text-2xl font-serif text-orange-900 mb-4">Ma Ke Hath Ka Swad</h3>
+          <p className="text-gray-600 mb-6">Made with AI, Served with Love.</p>
+          <div className="flex justify-center gap-8 text-gray-500 text-sm">
+            <span>📞 +91 98765 43210</span>
+            <span>📍 Serving across India</span>
+            <span>✉️ contact@mastudios.ai</span>
           </div>
-          <p className="mt-8 text-sm opacity-60">© 2024 AI Studio Food Services. All rights reserved.</p>
+          <p className="mt-8 text-xs text-gray-400">© 2025 AI Food Studios. All rights reserved.</p>
         </div>
       </footer>
     </div>

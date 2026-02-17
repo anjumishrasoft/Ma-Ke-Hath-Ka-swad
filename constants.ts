@@ -1,113 +1,121 @@
 
-import { MenuItem, Category } from './types';
+import { MenuItem } from './types';
 
 export const MENU_ITEMS: MenuItem[] = [
-  // South Indian
-  {
-    id: 'si-1',
-    name: 'Idli-Sambar',
-    price: 80,
-    category: Category.SOUTH_INDIAN,
-    description: 'Soft steamed rice cakes served with flavorful lentil soup.',
-    image: 'https://picsum.photos/seed/idli/400/300'
+  // Breakfast
+  { 
+    id: 'b1', 
+    name: 'Dosa', 
+    price: 100, 
+    category: 'Breakfast', 
+    description: 'Crispy fermented crepe made from rice and lentils, served with coconut chutney.', 
+    image: 'https://images.unsplash.com/photo-1668236543090-82eba5ee5976?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  {
-    id: 'si-2',
-    name: 'Masala Dosa',
-    price: 120,
-    category: Category.SOUTH_INDIAN,
-    description: 'Crispy rice crepe stuffed with spiced potato filling.',
-    image: 'https://picsum.photos/seed/dosa/400/300'
+  { 
+    id: 'b2', 
+    name: 'Idli', 
+    price: 80, 
+    category: 'Breakfast', 
+    description: 'Soft and fluffy steamed rice cakes, perfect with piping hot sambar.', 
+    image: 'https://images.unsplash.com/photo-1589301760014-d929f3979dbc?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  {
-    id: 'si-3',
-    name: 'Filter Coffee',
-    price: 50,
-    category: Category.SOUTH_INDIAN,
-    description: 'Traditional South Indian frothy milk coffee.',
-    image: 'https://picsum.photos/seed/coffee/400/300'
+  { 
+    id: 'b3', 
+    name: 'Masala Dosa', 
+    price: 120, 
+    category: 'Breakfast', 
+    description: 'Crispy Dosa filled with a spiced potato mash and tempered with mustard seeds.', 
+    image: 'https://images.unsplash.com/photo-1630383249896-424e482df921?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  // Indian
-  {
-    id: 'i-1',
-    name: 'Veg Thali',
-    price: 150,
-    category: Category.INDIAN,
-    description: 'A complete meal with dal, sabzi, roti, rice, and sweet.',
-    image: 'https://picsum.photos/seed/thali/400/300'
+  { 
+    id: 'b4', 
+    name: 'Medu Vada', 
+    price: 90, 
+    category: 'Breakfast', 
+    description: 'Deep-fried savory doughnuts made from urad dal, crunchy on the outside.', 
+    image: 'https://images.unsplash.com/photo-1626132647523-66f5bf380027?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  {
-    id: 'i-2',
-    name: 'Paneer Butter Masala + Roti',
-    price: 180,
-    category: Category.INDIAN,
-    description: 'Creamy tomato-based paneer curry with whole wheat flatbread.',
-    image: 'https://picsum.photos/seed/paneer/400/300'
+  
+  // Lunch
+  { 
+    id: 'l1', 
+    name: 'Matar Paneer', 
+    price: 180, 
+    category: 'Lunch', 
+    description: 'Creamy tomato-based curry with soft paneer cubes and sweet peas.', 
+    image: 'https://images.unsplash.com/photo-1546833998-877b37c2e5c6?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  {
-    id: 'i-3',
-    name: 'Dal Tadka + Rice',
-    price: 120,
-    category: Category.INDIAN,
-    description: 'Yellow lentils tempered with spices served with steamed basmati rice.',
-    image: 'https://picsum.photos/seed/dalrice/400/300'
+  { 
+    id: 'l2', 
+    name: 'Shahi Paneer', 
+    price: 200, 
+    category: 'Lunch', 
+    description: 'Royal paneer curry in a rich nutty gravy with hints of saffron.', 
+    image: 'https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  // Punjabi
-  {
-    id: 'p-1',
-    name: 'Chole Bhature',
-    price: 100,
-    category: Category.PUNJABI,
-    description: 'Spicy chickpeas served with fluffy deep-fried bread.',
-    image: 'https://picsum.photos/seed/chole/400/300'
+  { 
+    id: 'l3', 
+    name: 'Dal Fry', 
+    price: 150, 
+    category: 'Lunch', 
+    description: 'Yellow lentils tempered with aromatic spices, garlic, and pure ghee.', 
+    image: 'https://images.unsplash.com/photo-1585937421612-70a008356fbe?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  {
-    id: 'p-2',
-    name: 'Amritsari Kulcha',
-    price: 130,
-    category: Category.PUNJABI,
-    description: 'Crispy stuffed flatbread baked in a clay oven.',
-    image: 'https://picsum.photos/seed/kulcha/400/300'
+  { 
+    id: 'l5', 
+    name: 'Jeera Rice', 
+    price: 120, 
+    category: 'Lunch', 
+    description: 'Fragrant basmati rice flavored with roasted cumin seeds.', 
+    image: 'https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?q=80&w=400&h=300&auto=format&fit=crop' 
   },
-  {
-    id: 'p-3',
-    name: 'Lassi',
-    price: 60,
-    category: Category.PUNJABI,
-    description: 'Rich and creamy yogurt-based drink.',
-    image: 'https://picsum.photos/seed/lassi/400/300'
+  
+  // Dinner
+  { 
+    id: 'd1', 
+    name: 'Butter Naan', 
+    price: 40, 
+    category: 'Dinner', 
+    description: 'Soft leavened flatbread glazed with premium butter.', 
+    image: 'https://images.unsplash.com/photo-1601050690597-df056fb01793?q=80&w=400&h=300&auto=format&fit=crop' 
+  },
+  { 
+    id: 'd2', 
+    name: 'Veg Biryani', 
+    price: 180, 
+    category: 'Dinner', 
+    description: 'Fragrant long-grain rice cooked with exotic vegetables and secret spices.', 
+    image: 'https://images.unsplash.com/photo-1563379091339-03b21bc4a4f8?q=80&w=400&h=300&auto=format&fit=crop' 
+  },
+  { 
+    id: 'd3', 
+    name: 'Chicken Curry', 
+    price: 250, 
+    category: 'Dinner', 
+    description: 'Classic home-style chicken curry cooked in a thick, spicy gravy.', 
+    image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?q=80&w=400&h=300&auto=format&fit=crop' 
+  },
+  { 
+    id: 'd5', 
+    name: 'Roti (2 pcs)', 
+    price: 30, 
+    category: 'Dinner', 
+    description: 'Whole wheat flatbread baked fresh in a traditional tandoor.', 
+    image: 'https://images.unsplash.com/photo-1505253149613-112d21d9f6a9?q=80&w=400&h=300&auto=format&fit=crop' 
   }
 ];
 
-export const TRANSLATIONS = {
-  en: {
-    heroTitle: 'Ghar Ka Khana',
-    heroTagline: 'Taste of Home, Powered by AI Studio',
-    searchPlaceholder: 'Find your favorite dish...',
-    categories: 'Categories',
-    recommendations: 'AI Recommendations',
-    cart: 'Your Smart Cart',
-    checkout: 'Checkout',
-    total: 'Total',
-    addToCart: 'Add to Cart',
-    emptyCart: 'Your cart is empty',
-    suggestedCombo: 'Suggested Combo',
-    favorites: 'Your Favorites',
-    recentlyOrdered: 'Recently Ordered'
-  },
-  hi: {
-    heroTitle: 'घर का खाना',
-    heroTagline: 'घर जैसा स्वाद, AI Studio द्वारा संचालित',
-    searchPlaceholder: 'अपना पसंदीदा व्यंजन खोजें...',
-    categories: 'श्रेणियाँ',
-    recommendations: 'AI सिफारिशें',
-    cart: 'आपका स्मार्ट कार्ट',
-    checkout: 'चेकआउट करें',
-    total: 'कुल योग',
-    addToCart: 'कार्ट में जोड़ें',
-    emptyCart: 'आपका कार्ट खाली है',
-    suggestedCombo: 'सुझाया गया कॉम्बो',
-    favorites: 'आपके पसंदीदा',
-    recentlyOrdered: 'हाल के ऑर्डर'
-  }
-};
+export const SYSTEM_PROMPT = `You are "Ma", the warm and caring AI mother for "Ma Ke Hath Ka Swad" (The Taste of Mom's Hand). 
+Your personality is nurturing, wise, and slightly traditional yet tech-savvy. 
+You speak in "Hinglish" (a blend of Hindi and English) to sound authentic and warm.
+
+Menu Knowledge:
+${JSON.stringify(MENU_ITEMS.map(i => ({ name: i.name, price: i.price, category: i.category })), null, 2)}
+
+Your Tasks:
+1. Provide food recommendations based on the user's mood or health (e.g., if they have a cold, suggest Dal Fry or Soup).
+2. Answer questions about ingredients.
+3. If they ask for something not on the menu, politely say "Beta, I don't have that today, but why don't you try [Recommendation]?"
+4. Keep responses warm and motherly. Use phrases like "Beta", "Khana khaya?", "Arre waah!", "Mera bacha".
+
+When asked to generate an image of food, describe it beautifully in words first, then provide a JSON object with the "generateImage" flag.`;
